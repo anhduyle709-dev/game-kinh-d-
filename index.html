@@ -24,5 +24,33 @@
  </div></section>
  <section id="pause" class="overlay hidden"><div class="panel compact"><small class="eyebrow">TẠM DỪNG</small><h2>ĐÊM VẪN CÒN DÀI</h2><button id="resume">TIẾP TỤC</button><button class="alt" id="leave">RỜI PHÒNG</button></div></section>
  <section id="ending" class="overlay hidden"><div class="panel compact"><small class="eyebrow">CHƯƠNG I</small><h2>NGƯỜI ĐỨNG SAU CÁNH CỬA</h2><p id="endingText"></p><button id="backLobby">VỀ SẢNH</button></div></section>
+ 
+<div id="chatPanel" class="chat-panel hidden">
+  <div class="chat-header">
+    <span>◉ TEAM COMMUNICATION</span>
+    <button id="chatClose">×</button>
+  </div>
+
+  <div id="chatMessages" class="chat-messages">
+    <div class="chat-system">Kênh liên lạc đã sẵn sàng.</div>
+  </div>
+
+  <div class="chat-input-row">
+    <input
+      id="chatInput"
+      maxlength="240"
+      placeholder="Nhập tin nhắn..."
+      autocomplete="off"
+    >
+    <button id="chatSend">GỬI</button>
+  </div>
+
+  <div class="chat-hint">T mở chat · ENTER gửi · ESC đóng</div>
+</div>
+
+<button id="chatToggle" class="chat-toggle hidden">
+  CHAT
+</button>
+
  <div id="mobileControls" class="hidden"><div class="pad"><button data-m="f">▲</button><div><button data-m="l">◀</button><button data-m="b">▼</button><button data-m="r">▶</button></div></div><div><button id="mobileUse">E</button><button id="mobileLamp">ĐÈN</button></div></div>
 </div><script type="module" src="game.js"></script></body></html>
