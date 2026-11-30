@@ -43,6 +43,70 @@ item("shrine","Ngôi miếu cuối làng",0,.5,-43,boxGeo,mat(0x36372e),[4,1,3])
 
 function say(t,sec=4){$("message").textContent=t;$("message").classList.add("show");msgTimer=sec}
 function objective(t){$("objective").textContent=t}
+
+// CHAT UI
+function addChatMessage(data) {
+  const wrap = $("chatMessages");
+  const line = document.createElement("div");
+  line.className = "chat-line";
+
+  const name = document.createElement("span");
+  name.className = "chat-name";
+  name.textContent = data.name || "Người chơi";
+
+  const message = document.createElement("span");
+  message.className = "chat-text";
+  message.textContent = data.text || "";
+
+  const time = document.createElement("span");
+  time.className = "chat-time";
+  time.textContent = data.time
+    ? new Date(data.time).toLocaleTimeString("vi-VN", {
+        hour: "2-digit",
+        minute: "2-digit"
+      })
+    : "";
+
+  line.append(name, message, time);
+  wrap.appendChild(line);
+  wrap.scrollTop = wrap.scrollHeight;
+}
+
+function systemChat(text) {
+  const line = document.createElement("div");
+  line.className = "chat-system";
+  line.textContent = text;
+  $("chatMessages").appendChild(line);
+  $("chatMessages").scrollTop = $("chatMessages").scrollHeight;
+}
+
+function openChat() {
+  if (!room) {
+    say("Bạn cần vào phòng trước khi chat.");
+    return;
+  }
+
+  $("chatPanel").classList.remove("hidden");
+  $("chatToggle").classList.add("hidden");
+  $("chatInput").focus();
+}
+
+function closeChat() {
+  $("chatPanel").classList.add("hidden");
+  $("chatToggle").classList.remove("hidden");
+  $("chatInput").blur();
+}
+
+function sendChat() {
+  const input = $("chatInput");
+  const text = input.value.trim();
+
+  if (!text || !room) return;
+
+  socket.emit("chat:send", { text });
+  input.value = "";
+}
+
 function updateHUD(){lamp.visible=lampOn;$("net").textContent=connected?(room?`ROOM ${room.code}`:"ONLINE"):"OFFLINE";$("net").style.color=connected?"#a8b59b":"#b87968"}
 function interact(){if(!gameStarted||paused)return;let best=null,d=2.8;for(const o of items){if(o.userData.hidden)continue;let n=camera.position.distanceTo(o.position);if(n<d){d=n;best=o}}if(!best)return;
  const id=best.userData.id;
