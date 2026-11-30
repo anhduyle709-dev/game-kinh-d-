@@ -1,7 +1,13 @@
 import * as THREE from "three";
-const $=id=>document.getElementById(id);
-const SERVER_URL=window.TLN_SERVER_URL||"https://YOUR-RENDER-SERVICE.onrender.com"; // replace with Render URL
-const socket=io(SERVER_URL,{transports:["websocket","polling"],autoConnect:false});
+
+const $ = id => document.getElementById(id);
+
+const SERVER_URL = "https://the-last-night-server.onrender.com";
+
+const socket = io(SERVER_URL, {
+    transports: ["websocket", "polling"],
+    autoConnect: false
+});
 let connected=false,room=null,playerId=null,host=false,ready=false,gameStarted=false,paused=false;
 let peers={},keys={},mobile={f:false,b:false,l:false,r:false},mobileRun=false;
 let yaw=0,pitch=0,elapsed=0,msgTimer=0,objectiveStep=0,lampOn=true;
