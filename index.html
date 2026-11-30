@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>THE LAST NIGHT — Multiplayer</title><link rel="stylesheet" href="style.css">
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head><body>
+<div id="game">
+ <div id="vignette"></div>
+ <header id="hud"><div class="brand">THE LAST NIGHT <small>• LÀNG KHÔNG NGỦ</small></div>
+ <div class="objective"><small>NHIỆM VỤ</small><span id="objective">Tạo phòng hoặc tham gia phòng của bạn bè.</span></div>
+ <div class="status"><span id="clock">23:47</span><span id="net">OFFLINE</span></div></header>
+ <div id="crosshair">+</div><div id="prompt"></div><div id="message"></div>
+ <section id="lobby" class="overlay"><div class="panel">
+  <small class="eyebrow">CO-OP HORROR • 1–4 NGƯỜI</small><h1>THE LAST<br><em>NIGHT</em></h1>
+  <p>Trở về ngôi làng cũ. Đừng trả lời nếu nghe thấy giọng của chính mình.</p>
+  <label>Tên người chơi<input id="playerName" maxlength="18" placeholder="Tên của bạn"></label>
+  <div class="buttons"><button id="createRoom">TẠO PHÒNG</button><button class="alt" id="publicRooms">PHÒNG CÔNG KHAI</button></div>
+  <label>Mã phòng<input id="roomCode" maxlength="6" placeholder="VD: A7K2QF" autocapitalize="characters"></label>
+  <button id="joinRoom">THAM GIA PHÒNG</button>
+  <div id="roomInfo" class="roominfo">Chưa kết nối máy chủ.</div><div id="players"></div>
+  <button id="ready" class="alt hidden">SẴN SÀNG</button><button id="start" class="hidden">BẮT ĐẦU</button>
+  <div class="foot">WASD di chuyển · Chuột nhìn · Shift chạy · F đèn pin · E tương tác · ESC tạm dừng</div>
+ </div></section>
+ <section id="pause" class="overlay hidden"><div class="panel compact"><small class="eyebrow">TẠM DỪNG</small><h2>ĐÊM VẪN CÒN DÀI</h2><button id="resume">TIẾP TỤC</button><button class="alt" id="leave">RỜI PHÒNG</button></div></section>
+ <section id="ending" class="overlay hidden"><div class="panel compact"><small class="eyebrow">CHƯƠNG I</small><h2>NGƯỜI ĐỨNG SAU CÁNH CỬA</h2><p id="endingText"></p><button id="backLobby">VỀ SẢNH</button></div></section>
+ <div id="mobileControls" class="hidden"><div class="pad"><button data-m="f">▲</button><div><button data-m="l">◀</button><button data-m="b">▼</button><button data-m="r">▶</button></div></div><div><button id="mobileUse">E</button><button id="mobileLamp">ĐÈN</button></div></div>
+</div><script type="module" src="game.js"></script></body></html>
