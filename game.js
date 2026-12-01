@@ -139,6 +139,144 @@ socket.on("game:state",state=>{if(state.players)for(const [id,p] of Object.entri
 socket.on("player:update",p=>createPeer(p.id,p));socket.on("player:left",d=>removePeer(d.id));
 socket.on("player:state",state=>{for(const [id,p] of Object.entries(state))if(id!==socket.id)createPeer(id,p)});
 socket.on("game:event",e=>{if(e.type==="message")say(e.text);if(e.type==="objective")objective(e.text);if(e.type==="figure")silhouette.visible=true;if(e.type==="ending"){$("endingText").textContent=e.text;$("ending").classList.remove("hidden")}});
+
+/* THE LAST NIGHT - MULTIPLAYER CHAT */
+.chat-panel {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  width: min(360px, calc(100vw - 32px));
+  height: 330px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  background: rgba(7, 12, 10, .94);
+  border: 1px solid rgba(143, 164, 137, .35);
+  box-shadow: 0 8px 35px #0009;
+  color: #e0e8df;
+  font-family: Arial, sans-serif;
+}
+
+.chat-panel.hidden,
+.chat-toggle.hidden {
+  display: none !important;
+}
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px;
+  color: #a6c49f;
+  border-bottom: 1px solid #394438;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.chat-header button {
+  background: transparent;
+  color: #ddd;
+  border: 0;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 13px;
+}
+
+.chat-line {
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+
+.chat-name {
+  display: block;
+  color: #9bc6a0;
+  font-size: 11px;
+  margin-bottom: 3px;
+  font-weight: bold;
+}
+
+.chat-text {
+  color: #e1e5df;
+}
+
+.chat-system {
+  color: #a48f70;
+  font-size: 11px;
+  font-style: italic;
+}
+
+.chat-time {
+  color: #68746b;
+  font-size: 10px;
+  margin-left: 5px;
+}
+
+.chat-input-row {
+  display: flex;
+  padding: 9px;
+  gap: 6px;
+  border-top: 1px solid #394438;
+}
+
+.chat-input-row input {
+  flex: 1;
+  min-width: 0;
+  background: #1b241e;
+  color: white;
+  border: 1px solid #465347;
+  padding: 10px;
+  outline: none;
+}
+
+.chat-input-row button {
+  background: #526d50;
+  color: white;
+  border: 0;
+  padding: 0 13px;
+  cursor: pointer;
+}
+
+.chat-hint {
+  padding: 0 10px 8px;
+  color: #778477;
+  font-size: 10px;
+}
+
+.chat-toggle {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  z-index: 19;
+  background: #18231c;
+  border: 1px solid #687b65;
+  color: #c6d9c1;
+  padding: 11px 18px;
+  cursor: pointer;
+}
+
+@media(max-width:600px) {
+  .chat-panel {
+    left: 8px;
+    bottom: 90px;
+    width: calc(100vw - 16px);
+    height: 270px;
+  }
+
+  .chat-toggle {
+    left: 12px;
+    bottom: 85px;
+  }
+}
+
 document.addEventListener("pointerlockchange",()=>{if(gameStarted&&!document.pointerLockElement&&!paused){paused=true;$("pause").classList.remove("hidden")}});
 document.addEventListener("mousemove",e=>{if(document.pointerLockElement&&!paused){yaw-=e.movementX*.0022;pitch=THREE.MathUtils.clamp(pitch-e.movementY*.0018,-1.35,1.35)}});
 document.addEventListener("keydown",e=>{keys[e.code]=true;if(e.code==="KeyF"&&gameStarted){lampOn=!lampOn;updateHUD()}if(e.code==="KeyE")interact();if(e.code==="Escape"&&gameStarted&&!paused){paused=true;$("pause").classList.remove("hidden")}});
