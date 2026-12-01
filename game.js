@@ -146,7 +146,47 @@ socket.on("chat:message", data => {
 
 document.addEventListener("pointerlockchange",()=>{if(gameStarted&&!document.pointerLockElement&&!paused){paused=true;$("pause").classList.remove("hidden")}});
 document.addEventListener("mousemove",e=>{if(document.pointerLockElement&&!paused){yaw-=e.movementX*.0022;pitch=THREE.MathUtils.clamp(pitch-e.movementY*.0018,-1.35,1.35)}});
-document.addEventListener("keydown",e=>{keys[e.code]=true;if(e.code==="KeyF"&&gameStarted){lampOn=!lampOn;updateHUD()}if(e.code==="KeyE")interact();if(e.code==="Escape"&&gameStarted&&!paused){paused=true;$("pause").classList.remove("hidden")}});
+
+document.addEventListener("keydown", e => {
+  const inputFocused = document.activeElement === $("chatInput");
+
+  if (inputFocused) {
+    if (e.code === "Enter") {
+      e.preventDefault();
+      sendChat();
+    }
+    if (e.code === "Escape") {
+      e.preventDefault();
+      closeChat();
+    }
+    return;
+  }
+
+  if (e.code === "KeyT" && !e.repeat) {
+    e.preventDefault();
+    if ($("chatPanel").classList.contains("hidden")) {
+      openChat();
+    } else {
+      closeChat();
+    }
+    return;
+  }
+
+  keys[e.code] = true;
+
+  if (e.code === "KeyF" && gameStarted) {
+    lampOn = !lampOn;
+    updateHUD();
+  }
+
+  if (e.code === "KeyE") interact();
+
+  if (e.code === "Escape" && gameStarted && !paused) {
+    paused = true;
+    $("pause").classList.remove("hidden");
+  }
+});
+
 document.addEventListener("keyup",e=>keys[e.code]=false);
 document.querySelectorAll("[data-m]").forEach(b=>{let k=b.dataset.m,map={f:"f",b:"b",l:"l",r:"r"};b.addEventListener("pointerdown",e=>{e.preventDefault();mobile[map[k]]=true});["pointerup","pointerleave","pointercancel"].forEach(ev=>b.addEventListener(ev,()=>mobile[map[k]]=false))});
 $("mobileUse").onclick=interact;$("mobileLamp").onclick=()=>{lampOn=!lampOn;updateHUD()};
