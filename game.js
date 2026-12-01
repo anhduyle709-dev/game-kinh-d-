@@ -133,6 +133,19 @@ socket.on("connect",()=>{connected=true;playerId=socket.id;updateHUD();$("roomIn
 socket.on("disconnect",()=>{connected=false;room=null;updateHUD();$("roomInfo").textContent="Mất kết nối máy chủ. Hãy thử tải lại."});
 socket.on("room:error",m=>say(m.message||"Không thể thực hiện thao tác.",4));
 socket.on("room:created",setRoomUI);socket.on("room:joined",setRoomUI);socket.on("room:updated",setRoomUI);
+
+socket.on("room:created", data => {
+  setRoomUI(data);
+  $("chatToggle").classList.remove("hidden");
+  systemChat("Bạn đã tạo phòng.");
+});
+
+socket.on("room:joined", data => {
+  setRoomUI(data);
+  $("chatToggle").classList.remove("hidden");
+  systemChat("Bạn đã tham gia phòng.");
+});
+
 socket.on("room:list",list=>{if(!list.length){$("roomInfo").textContent="Không có phòng công khai đang chờ.";return}const r=list[0];$("roomCode").value=r.code;$("roomInfo").textContent=`Phòng công khai ${r.code} (${r.count}/4). Nhấn THAM GIA PHÒNG.`});
 socket.on("game:started",data=>{gameStarted=true;paused=false;$("lobby").classList.add("hidden");objective("Tìm chiếc chìa khóa bên giếng làng.");say("Đêm bắt đầu. Hãy tìm chiếc chìa khóa bên giếng.",5);document.body.requestPointerLock?.();});
 socket.on("game:state",state=>{if(state.players)for(const [id,p] of Object.entries(state.players))createPeer(id,p);if(state.items)for(const id of state.items){const o=items.find(x=>x.userData.id===id);if(o){o.visible=false;o.userData.hidden=true}}if(state.objective!=null)objectiveStep=state.objective});
@@ -196,4 +209,8 @@ if(silhouette.visible){const target=camera.position.clone();target.y=0;let p=sil
 const best=items.filter(o=>!o.userData.hidden).map(o=>[o,camera.position.distanceTo(o.position)]).filter(x=>x[1]<2.8).sort((a,b)=>a[1]-b[1])[0];if(best){$("prompt").innerHTML="<b>[E]</b>"+best[0].userData.name;$("prompt").classList.add("show")}else $("prompt").classList.remove("show")}
 renderer.render(scene,camera)}
 const clock=new THREE.Clock();animate();addEventListener("resize",()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+
+$("chatToggle").onclick = openChat;
+$("chatClose").onclick = closeChat;
+$("chatSend").onclick = sendChat;
 updateHUD();
